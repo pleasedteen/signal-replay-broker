@@ -1,0 +1,20 @@
+{
+  "name": "hil-message-middleware",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Persistent single-machine logical-time message middleware for hardware-in-the-loop test benches",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prestart": "npm run build",
+    "start": "node --no-warnings --experimental-sqlite dist/server.js",
+    "verify": "npm run build && node --no-warnings --experimental-sqlite dist/verify.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
